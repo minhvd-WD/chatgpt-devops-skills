@@ -1,0 +1,22 @@
+---
+name: network-diagnostics
+description: Isolate DNS, routing, TCP, TLS, proxy, VPN and application-path failures from the actual source.
+---
+
+# network-diagnostics
+
+## Dependency
+Load ../shell-evidence-collection/SKILL.md.
+## Workflow
+1. Identify actual source host/pod, destination hostname/IP, protocol, port, direction and expected behavior. Verify network namespace and whether NAT/proxy/VPN is involved.
+2. Compare direct DNS query with system/application resolver; record answers, resolver, TTL and relevant split-DNS behavior. Do not assume DNS is the cause.
+3. Inspect route and source IP, then bounded TCP connectivity tests. ICMP success is not TCP or application success.
+4. Validate TLS with expected SNI and certificate verification; use curl --resolve for controlled DNS bypass, not as proof that DNS works. Avoid disabling TLS verification by default.
+5. Trace proxy/backend status, timing, connection termination and upstream logs. For VPN verify selectors, routing, firewall and return path; use authorized narrow packet capture with bounded count/time only when necessary.
+6. Compare expected and actual source/destination observations; isolate failing layer before changes. Avoid broad firewall rules, scans or route modifications without scope and approval.
+7. Re-test from the original source using the real hostname/protocol and representative application request; confirm negative cases where access restrictions are intended.
+## Output
+Source → destination path, layer-by-layer evidence, verified failure boundary, next discriminating test, change/rollback if needed, functional result and evidence references.
+
+## Maintenance
+Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
