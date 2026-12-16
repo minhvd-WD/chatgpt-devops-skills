@@ -18,5 +18,8 @@ Load ../shell-evidence-collection/SKILL.md.
 ## Output
 Repository/branch/overlay, changed paths, rendered validation, commit/PR, reconciled revision, functional result, rollback and blockers. Do not claim deployed based only on a successful push.
 
+## Drift and automation checks
+For image changes inspect branch/path mappings and CI trigger filters, rendered digest and controller target revision before forcing sync. Compare other mappings only within requested scope. For maintenance record original auto-sync state and restore it; do not hide runtime-only patches or secret changes. For Ansible or other automation, verify inventory target, installed dependencies, syntax and dry-run capability before authorized execution; distinguish syntax/list-hosts from connectivity and functional success.
+
 ## Maintenance
-Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

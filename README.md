@@ -2,7 +2,7 @@
 
 Reusable, version-controlled DevOps workflows for ChatGPT and other agents. This repository contains generic procedures, not infrastructure inventory, credentials or execution state.
 
-Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Initial six skills are draft v0.1.0; scripts/examples have not been validated in a live environment.
+Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Seven skills are draft v0.2.0; scripts/examples have not been validated in a live environment.
 
 ## Using with ChatGPT Projects
 
@@ -15,3 +15,6 @@ This is retrieval-based reuse, not automatic native skill installation. For init
 ## Maintenance
 
 See [review process](reviews/README.md) and [changelog](CHANGELOG.md). Never publish real endpoints, credentials, customer data or unsanitized logs in this public repository.
+
+## Application and evaluation
+[Protocol](PROTOCOL.md) · [Evaluation](tests/EVALUATION.md) · [Feedback](feedback/BACKLOG.md). The registry remains the stable entrypoint; no new instruction is needed where the existing instruction already loads it correctly. Draft opt-in still applies.

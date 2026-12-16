@@ -14,6 +14,7 @@ description: Prepare reproducible shell execution with secure logs, run identifi
 6. Stop on unexpected failure; report completed steps and remaining state. Verify resulting state independently.
 ## Example (Bash, read-only)
 ```bash
+(
 set -Eeuo pipefail
 umask 077
 RUN_ID="diagnostics-$(date +%Y%m%d-%H%M%S)"
@@ -22,14 +23,21 @@ LOG_DIR=$(mktemp -d "$HOME/devops-evidence/$RUN_ID.XXXXXX")
 export RUN_ID LOG_DIR
 printf 'RUN_ID=%s\nLOG_DIR=%s\n' "$RUN_ID" "$LOG_DIR"
 {
-  date -Iseconds
+  date '+%Y-%m-%dT%H:%M:%S%z'
   hostname
   uptime
 } 2>&1 | tee "$LOG_DIR/precheck.log"
+)
 ```
-Adapt to the verified OS and shell. A successful pipeline is not functional validation.
+This example is a one-shot isolated run; its exported variables do not persist in the parent shell. For interactive multi-step work initialize context in the verified parent shell without changing its global strict-mode flags. Adapt to the verified OS and shell. A successful pipeline is not functional validation.
 ## Output
 Target, phase, copyable commands, expected evidence, actual result when supplied, RUN_ID and LOG_DIR. Keep commands sequential when later steps depend on earlier output.
 
+## Execution context and portability
+- Before initialization, inspect whether RUN_ID and LOG_DIR already exist, are nonempty, writable and correspond to the verified host/target/operation. Reuse only on a match; never overwrite prior logs. Use numbered or timestamped phase files.
+- Inspect available shell/tools first (command -v bash tmux and relevant clients). If tmux is missing, use the current terminal; do not require installation. Bash-only blocks must explicitly run under Bash; avoid pasting strict-mode setup into the user's interactive shell.
+- Keep context in the current execution shell or a private non-secret context file; distinguish local Mac, remote host and container. Do not source unknown files. On resume check context, never blindly recreate it.
+- For multi-command steps use a Bash subshell with pipefail and explicit failure handling; do not print PASS before actual assertions. Test tool flags against installed version/help. Never leak secrets through xtrace, command arguments, history, logs or pasted outputs. Use distinct evidence files and report failure status. Do not assume portable date flags.
+
 ## Maintenance
-Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

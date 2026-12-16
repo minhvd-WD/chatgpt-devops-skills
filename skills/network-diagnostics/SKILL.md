@@ -18,5 +18,8 @@ Load ../shell-evidence-collection/SKILL.md.
 ## Output
 Source → destination path, layer-by-layer evidence, verified failure boundary, next discriminating test, change/rollback if needed, functional result and evidence references.
 
+## Capability and negative tests
+Check installed client version and supported flags before generating commands; avoid assuming GNU options on macOS. A timeout is evidence only from the named source and path; distinguish expected access denial from unrelated routing or DNS failure. Use bounded positive and negative probes and assert expected response, not merely exit status.
+
 ## Maintenance
-Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

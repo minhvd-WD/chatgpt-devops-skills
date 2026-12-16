@@ -17,5 +17,8 @@ Do not count setup, successful commands, or unverified rollout as functional pro
 ## Output
 Outcome + status, evidence-based resulting state, outstanding gaps and next action. Clearly distinguish reported versus independently verified facts.
 
+## Skill feedback and access scope
+At closure record skill names/version/commit, loaded versus merely aligned, deviations and proposed improvements only when relevant. Use the latest verified result and do not invent missing thread evidence. Do not require an external working plan when none exists; use current week priorities and requested scope. Never publish internal handoffs or logs to a public skill repository.
+
 ## Maintenance
-Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

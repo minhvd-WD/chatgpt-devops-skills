@@ -19,5 +19,8 @@ Use kubectl --context "$CTX" -n "$NS" get deploy,sts,pods -o wide; get events wi
 ## Output
 Context, symptoms, verified evidence, probable cause with confidence, next action, functional validation and evidence references.
 
+## Reconciliation evidence
+Check desired image digest, deployment template, actual pod image IDs, observed generation and controller revision when relevant. Capture original replica counts and reconciliation settings before maintenance, restore them explicitly and verify. Separate controller health, rollout success and application-level validation; report untested layers.
+
 ## Maintenance
-Version: 0.1.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

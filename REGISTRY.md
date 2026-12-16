@@ -1,6 +1,6 @@
 # Skill Registry
 
-Initial release: 0.1.0 — 2026-12-15. All skills are drafts; explicit opt-in for trial use only. Do not treat draft guidance as approved policy.
+Release: 0.2.0 — 2026-12-16. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main). All skills are drafts; explicit opt-in for trial use only. Do not treat draft guidance as approved policy.
 
 | Skill | Trigger | Status |
 |---|---|---|
@@ -10,5 +10,9 @@ Initial release: 0.1.0 — 2026-12-15. All skills are drafts; explicit opt-in fo
 | [gitops-change](skills/gitops-change/SKILL.md) | Make scoped declarative infrastructure changes through Git with diff review, reconciliation and functional validation. | Draft |
 | [network-diagnostics](skills/network-diagnostics/SKILL.md) | Isolate DNS, routing, TCP, TLS, proxy, VPN and application-path failures from the actual source. | Draft |
 | [week-day-handoff](skills/week-day-handoff/SKILL.md) | Maintain evidence-driven daily and weekly outcomes and compact cross-thread handoffs without treating housekeeping as delivery. | Draft |
+| [messaging-cache-validation](skills/messaging-cache-validation/SKILL.md) | Kafka, Kafka Connect, Redis auth and functional validation. | Draft |
 
 Load the matching skill and its dependencies from the current default branch; report version and status. If unavailable, say so. For reproducibility record commit SHA. Do not silently substitute remembered contents. User authorization and environment-specific safety constraints take precedence.
+
+## Required application contract
+Use this exact repository, not ai-skills. For operational tasks read matching skills and dependencies at one current commit; report version/status and unavailable sources. Reuse verified existing host/shell/RUN_ID/LOG_DIR/credential context; check tool availability and flags before commands. Separate read-only and changes, preserve secrets and rollback, assert functional positive/negative outcomes, and report unknowns. Record deviations at handoff; propose sanitized feedback, never auto-publish private data. Skip loading for simple conceptual questions. Drafts still require explicit opt-in. See [protocol](PROTOCOL.md), [evaluation](tests/EVALUATION.md), [feedback](feedback/BACKLOG.md).
