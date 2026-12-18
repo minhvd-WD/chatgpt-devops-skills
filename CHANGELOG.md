@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+- Compact mode-independent execution protocol, task checkpoints and advisory reasoning allocation.
+- Updated shell evidence, Week/Day handoff and GitOps skills; other skill versions unchanged.
+- Local full evidence, bounded chat summaries and anomalies; preserve safety, rollback and functional validation.
+- Added evaluation scenarios for model/context transition, minimal changes and partial CI success. No measured token savings or model-switch benchmark yet; drafts remain opt-in.
+
 ## 0.2.0 — 2026-12-16
 
 - Canonical registry, application protocol, evaluation cases and sanitized retrospective.

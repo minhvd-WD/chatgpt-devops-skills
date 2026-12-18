@@ -39,5 +39,17 @@ Target, phase, copyable commands, expected evidence, actual result when supplied
 - Keep context in the current execution shell or a private non-secret context file; distinguish local Mac, remote host and container. Do not source unknown files. On resume check context, never blindly recreate it.
 - For multi-command steps use a Bash subshell with pipefail and explicit failure handling; do not print PASS before actual assertions. Test tool flags against installed version/help. Never leak secrets through xtrace, command arguments, history, logs or pasted outputs. Use distinct evidence files and report failure status. Do not assume portable date flags.
 
+## Compact evidence contract
+- Keep full stdout/stderr, exact commands where safe, timestamps and exit codes in private LOG_DIR. Do not truncate the only copy. Redact secrets before capture and before sharing; never log credential files.
+- Default chat output: CONTEXT (RUN_ID, target, LOG_DIR, phase), SUMMARY (counts/assertions/status), ANOMALIES (failed checks, unexpected rows, or NONE only after actual checks), EVIDENCE (local filenames and relevant bounded excerpts). Normally 30–80 lines or less; this is a soft budget, not a reason to omit failures. If summary generation fails, state UNKNOWN and retain raw evidence.
+- Prefer one compact output-producing command block for a bounded phase; avoid repeated host discovery and setup when verified. Preserve original command and tee failure status even when emitting summaries. Do not ask user to paste full logs by default; request a specific file/range or diagnostic query if necessary.
+- At phase boundaries carry forward the last verified result, unresolved hypotheses, temporary state, rollback and next step via the protocol checkpoint. Local evidence remains authoritative; chat summary is a navigation aid, not a replacement.
+- Example response contract (illustrative, not execution evidence):
+  CONTEXT: run=<id> target=<verified target> log=<path> phase=precheck
+  SUMMARY: expected=3 checked=3 pass=2 fail=1
+  ANOMALIES: check-3 timed out; cause unknown
+  EVIDENCE: precheck.log; relevant error excerpt
+  RESULT: FAIL; no mutation performed
+
 ## Maintenance
-Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.3.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

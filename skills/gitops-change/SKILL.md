@@ -10,7 +10,7 @@ Load ../shell-evidence-collection/SKILL.md.
 ## Workflow
 1. Verify repository, remote, current branch, clean/dirty worktree, target environment, overlay and controller ownership. Preserve unrelated user changes.
 2. Read existing manifests, values, conventions and controller source/target revision. Identify exact desired state and dependencies.
-3. Propose minimal diff; distinguish configuration, secret references and runtime state. Never commit plaintext credentials or decoded Secrets.
+3. Inspect existing resource ownership and purpose before creating new resources. Extend the existing resource when it serves the same purpose unless isolation, lifecycle, security or explicit scope justifies separation. Propose minimal diff; distinguish configuration, secret references and runtime state. Never commit plaintext credentials or decoded Secrets.
 4. Render target manifests using installed matching tools (e.g. kustomize build or helm template); inspect generated changes and validate schema/policy where available. Redact secret material from logs.
 5. Check git diff and git diff --check; stage exact paths, not git add . by default. Commit/push only within user-authorized scope. Use PR review where required.
 6. Verify controller observed revision, sync/reconciliation and resource health. If runtime hotfix is authorized, reconcile it back into Git and document drift.
@@ -21,5 +21,8 @@ Repository/branch/overlay, changed paths, rendered validation, commit/PR, reconc
 ## Drift and automation checks
 For image changes inspect branch/path mappings and CI trigger filters, rendered digest and controller target revision before forcing sync. Compare other mappings only within requested scope. For maintenance record original auto-sync state and restore it; do not hide runtime-only patches or secret changes. For Ansible or other automation, verify inventory target, installed dependencies, syntax and dry-run capability before authorized execution; distinguish syntax/list-hosts from connectivity and functional success.
 
+## Compact rollout evidence
+For multi-overlay updates report expected, changed, skipped, unmapped, failed and reconciled counts with anomalous paths and reasons; preserve full mapping output locally. A successful CI run or retry does not prove all targets were changed. Keep revision, intended digest, live digest and representative functional result distinct; mark missing runtime evidence UNKNOWN. Resume from the last verified phase rather than repeating changes.
+
 ## Maintenance
-Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.3.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.

@@ -2,7 +2,7 @@
 
 Reusable, version-controlled DevOps workflows for ChatGPT and other agents. This repository contains generic procedures, not infrastructure inventory, credentials or execution state.
 
-Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Seven skills are draft v0.2.0; scripts/examples have not been validated in a live environment.
+Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Library release v0.3.0 contains seven draft skills (individual versions may differ); scripts/examples have not been validated in a live environment.
 
 ## Using with ChatGPT Projects
 
@@ -10,7 +10,7 @@ Add this rule to Project Instructions (or use explicitly in a chat):
 
 > Before proposing a technical workflow, retrieve REGISTRY.md from minhvd-WD/chatgpt-devops-skills and load the matching approved skill and dependencies. Use drafts only with explicit opt-in. Report unavailable sources; do not invent contents. Adapt to verified context and preserve safety, logging and validation requirements. Propose improvements separately; never silently modify approved skills.
 
-This is retrieval-based reuse, not automatic native skill installation. For initial trials explicitly request the draft skill by name.
+This is retrieval-based reuse, not automatic native skill installation. For trials obtain explicit opt-in; reuse that authorization only within its stated scope.
 
 ## Maintenance
 
@@ -18,3 +18,6 @@ See [review process](reviews/README.md) and [changelog](CHANGELOG.md). Never pub
 
 ## Application and evaluation
 [Protocol](PROTOCOL.md) · [Evaluation](tests/EVALUATION.md) · [Feedback](feedback/BACKLOG.md). The registry remains the stable entrypoint; no new instruction is needed where the existing instruction already loads it correctly. Draft opt-in still applies.
+
+## Compact execution
+Use the same registry entrypoint. Full evidence stays local; chat receives bounded summaries and anomalies. Task checkpoints preserve verified state across context or reasoning-mode changes. Reasoning allocation is advisory, not a guarantee or automatic model selection.

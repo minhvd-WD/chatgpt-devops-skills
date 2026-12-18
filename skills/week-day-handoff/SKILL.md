@@ -20,5 +20,9 @@ Outcome + status, evidence-based resulting state, outstanding gaps and next acti
 ## Skill feedback and access scope
 At closure record skill names/version/commit, loaded versus merely aligned, deviations and proposed improvements only when relevant. Use the latest verified result and do not invent missing thread evidence. Do not require an external working plan when none exists; use current week priorities and requested scope. Never publish internal handoffs or logs to a public skill repository.
 
+## Context lifecycle and output budgets
+Task checkpoint → Day handoff → Week snapshot. At a meaningful task boundary use the protocol checkpoint rather than copying execution history. A model switch or new thread does not imply state reset; verify missing/stale values before resuming. Keep only verified facts, unresolved hypotheses, temporary changes, evidence references and next action.
+Default soft budgets: checkpoint 150–300 words or less; Day handoff 400–700 words; Week snapshot 500–800 words. Use less when sufficient and exceed only to preserve material blockers, rollback or safety evidence. Do not re-list raw logs or repeat completed tasks merely because they appear in history. Preserve functional validation gaps and distinguish partial success from completed outcomes. Do not invent a cross-thread retrieval or model switch history.
+
 ## Maintenance
-Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.3.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
