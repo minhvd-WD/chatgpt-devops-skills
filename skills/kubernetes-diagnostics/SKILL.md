@@ -22,5 +22,7 @@ Context, symptoms, verified evidence, probable cause with confidence, next actio
 ## Reconciliation evidence
 Check desired image digest, deployment template, actual pod image IDs, observed generation and controller revision when relevant. Capture original replica counts and reconciliation settings before maintenance, restore them explicitly and verify. Separate controller health, rollout success and application-level validation; report untested layers.
 
+For desired replicas of zero, report SKIPPED_SCALED_ZERO and keep functional status unknown. If the image lacks a shell, inspect status, logs and endpoint responses. A failed diagnostic command alone says nothing about application health.
+
 ## Maintenance
-Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.4.0 (Approved). Scope: Read-only workload, image and rollout diagnosis. Other procedures remain Draft. Review by 2027-03-15.

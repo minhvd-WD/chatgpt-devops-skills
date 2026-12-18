@@ -20,6 +20,7 @@ umask 077
 RUN_ID="diagnostics-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$HOME/devops-evidence"
 LOG_DIR=$(mktemp -d "$HOME/devops-evidence/$RUN_ID.XXXXXX")
+RUN_ID=${LOG_DIR##*/}
 export RUN_ID LOG_DIR
 printf 'RUN_ID=%s\nLOG_DIR=%s\n' "$RUN_ID" "$LOG_DIR"
 {
@@ -52,4 +53,4 @@ Target, phase, copyable commands, expected evidence, actual result when supplied
   RESULT: FAIL; no mutation performed
 
 ## Maintenance
-Version: 0.3.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.4.0 (Approved). Scope: Private evidence collection and run reuse. Other procedures remain Draft. Review by 2027-03-15.

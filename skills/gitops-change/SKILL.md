@@ -24,5 +24,7 @@ For image changes inspect branch/path mappings and CI trigger filters, rendered 
 ## Compact rollout evidence
 For multi-overlay updates report expected, changed, skipped, unmapped, failed and reconciled counts with anomalous paths and reasons; preserve full mapping output locally. A successful CI run or retry does not prove all targets were changed. Keep revision, intended digest, live digest and representative functional result distinct; mark missing runtime evidence UNKNOWN. Resume from the last verified phase rather than repeating changes.
 
+Account for each expected target once at the change stage, including already-current targets. Track reconciliation separately. Check for missing and duplicate target identities even when counts match.
+
 ## Maintenance
-Version: 0.3.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.4.0 (Approved). Scope: Scoped manifest diffs, reconciliation and rollout verification. Other procedures remain Draft. Review by 2027-03-15.

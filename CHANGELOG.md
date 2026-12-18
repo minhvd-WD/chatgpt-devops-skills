@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-18
+
+- Enabled scoped defaults for shell evidence, Kubernetes diagnosis, network checks and GitOps review. See [review](reviews/2026-12-18.md) for limits and open tests.
+- Made the one-shot RUN_ID unique across concurrent runs by including the directory suffix. Existing run contexts remain valid.
+- Clarified scaled-zero, missing shell, ambiguous network denials and rollout coverage.
+
 ## 0.3.0 — 2026-12-18
 
 - Compact mode-independent execution protocol, task checkpoints and advisory reasoning allocation.

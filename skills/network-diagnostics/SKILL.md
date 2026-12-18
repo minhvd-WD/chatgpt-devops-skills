@@ -21,5 +21,7 @@ Source → destination path, layer-by-layer evidence, verified failure boundary,
 ## Capability and negative tests
 Check installed client version and supported flags before generating commands; avoid assuming GNU options on macOS. A timeout is evidence only from the named source and path; distinguish expected access denial from unrelated routing or DNS failure. Use bounded positive and negative probes and assert expected response, not merely exit status.
 
+Record source, destination, expected result and observed response per test. If a denial could be a connectivity fault, cross-check a known allowed path and policy evidence before reporting enforcement.
+
 ## Maintenance
-Version: 0.2.0 (draft). Review quarterly; next target 2027-03-15. Promote only after owner approval and representative validation.
+Version: 0.4.0 (Approved). Scope: Bounded connectivity and application checks on authorized paths. Other procedures remain Draft. Review by 2027-03-15.

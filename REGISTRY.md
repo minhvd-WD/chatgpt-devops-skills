@@ -1,14 +1,16 @@
 # Skill Registry
 
-Release: 0.3.0 — 2026-12-18. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main). All skills are drafts; explicit opt-in for trial use only. Do not treat draft guidance as approved policy.
+Release: 0.4.0 — 2026-12-18. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main).
+
+Use Approved guidance by default within its listed scope after loading the skill and all dependencies. Draft guidance requires explicit opt-in. Approval grants no infrastructure access or change authority.
 
 | Skill | Trigger | Status |
 |---|---|---|
-| [shell-evidence-collection](skills/shell-evidence-collection/SKILL.md) | Prepare reproducible shell execution with secure logs, run identifiers and reliable exit status. | Draft |
+| [shell-evidence-collection](skills/shell-evidence-collection/SKILL.md) | Private evidence collection and run reuse | Approved |
 | [postgresql-host-operations](skills/postgresql-host-operations/SKILL.md) | Inspect or change PostgreSQL from an authorized host using temporary pgpass credentials, SQL evidence and independent validation. | Draft |
-| [kubernetes-diagnostics](skills/kubernetes-diagnostics/SKILL.md) | Diagnose Kubernetes workloads, networking, RBAC and control-plane symptoms with explicit context and evidence. | Draft |
-| [gitops-change](skills/gitops-change/SKILL.md) | Make scoped declarative infrastructure changes through Git with diff review, reconciliation and functional validation. | Draft |
-| [network-diagnostics](skills/network-diagnostics/SKILL.md) | Isolate DNS, routing, TCP, TLS, proxy, VPN and application-path failures from the actual source. | Draft |
+| [kubernetes-diagnostics](skills/kubernetes-diagnostics/SKILL.md) | Read-only workload, image and rollout diagnosis | Approved |
+| [gitops-change](skills/gitops-change/SKILL.md) | Scoped manifest diffs, reconciliation and rollout verification | Approved |
+| [network-diagnostics](skills/network-diagnostics/SKILL.md) | Bounded connectivity and application checks on authorized paths | Approved |
 | [week-day-handoff](skills/week-day-handoff/SKILL.md) | Maintain evidence-driven daily and weekly outcomes and compact cross-thread handoffs without treating housekeeping as delivery. | Draft |
 | [messaging-cache-validation](skills/messaging-cache-validation/SKILL.md) | Kafka, Kafka Connect, Redis auth and functional validation. | Draft |
 
@@ -19,3 +21,5 @@ Use this exact repository, not ai-skills. For operational tasks read matching sk
 
 ## Compact execution (all reasoning modes)
 Read the applicable skill and dependencies once per task at a pinned revision; reuse only when the loaded content remains available. Report Loaded / Partial / Unavailable truthfully. Resume from the latest verified task checkpoint, not the entire transcript; recheck stale or conflicting state before changes. Keep full evidence local and send sanitized CONTEXT, SUMMARY, ANOMALIES, EVIDENCE references (normally 30–80 lines or less). Give the next evidence-dependent command only; preserve failure status, negative tests and rollback. Recommend stronger reasoning for risky or ambiguous work; do not claim to change the model or lower safety in Instant. See PROTOCOL.md for checkpoint format. Release version differs from individual skill versions; unchanged skills retain their version.
+
+[Review record](reviews/2026-12-18.md)
