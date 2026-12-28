@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-12-28
+
+- Removed level allocation and unsolicited switching advice. Keep the user's selected level across risk checks.
+- Distinguished archive persistence from controller reconciliation. Existing approval scopes remain unchanged.
+- [Usage review](reviews/2026-12-28.md).
+
 ## 0.4.0 — 2026-12-18
 
 - Enabled scoped defaults for shell evidence, Kubernetes diagnosis, network checks and GitOps review. See [review](reviews/2026-12-18.md) for limits and open tests.

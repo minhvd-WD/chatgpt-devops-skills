@@ -2,7 +2,7 @@
 
 Reusable, version-controlled DevOps workflows for ChatGPT and other agents. This repository contains generic procedures, not infrastructure inventory, credentials or execution state.
 
-Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Release v0.4.0 includes four Approved workflows and three Draft workflows. Use Approved guidance by default within its listed scope after loading the skill and all dependencies. Draft guidance requires explicit opt-in. Approval grants no infrastructure access or change authority. See the [weekly review](reviews/2026-12-18.md).
+Start with [Skill Registry](REGISTRY.md). Each skill has a SKILL.md with triggers, workflow, validation and maintenance metadata. Release v0.4.1 includes four Approved workflows and three Draft workflows. Use Approved guidance by default within its listed scope after loading the skill and all dependencies. Draft guidance requires explicit opt-in. Approval grants no infrastructure access or change authority. See the [weekly review](reviews/2026-12-18.md).
 
 ## Using with ChatGPT Projects
 
@@ -20,4 +20,4 @@ See [review process](reviews/README.md) and [changelog](CHANGELOG.md). Never pub
 [Protocol](PROTOCOL.md) · [Evaluation](tests/EVALUATION.md) · [Feedback](feedback/BACKLOG.md). The registry remains the stable entrypoint; no new instruction is needed where the existing instruction already loads it correctly. Draft opt-in still applies.
 
 ## Compact execution
-Use the same registry entrypoint. Full evidence stays local; chat receives bounded summaries and anomalies. Task checkpoints preserve verified state across context or reasoning-mode changes. Reasoning allocation is advisory, not a guarantee or automatic model selection.
+Use the same registry entrypoint. Full evidence stays local; chat receives bounded summaries and anomalies. Task checkpoints preserve verified state across context or reasoning-mode changes. Keep the user's selected thinking level. Never initiate, recommend or require a switch from Instant to Medium, High or any other level unless the user explicitly asks about changing levels. Skill instructions cannot control platform routing.

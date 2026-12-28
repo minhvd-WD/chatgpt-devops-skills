@@ -1,4 +1,4 @@
-# Skill application protocol v0.4.0
+# Skill application protocol v0.4.1
 Canonical source: minhvd-WD/chatgpt-devops-skills, REGISTRY.md. Never guess an alias.
 1. Discover the smallest applicable skill set for operational work; skip simple conceptual questions.
 2. Load the registry and selected skills plus dependencies at one current commit. Loaded = all required content actually available; Partial = some missing; Unavailable = none retrieved. Record commit and individual versions once per task. Reuse pinned content for continuation only if still accessible; reload missing content at that revision, or explicitly rebind on revision change. Do not claim loading from memory.
@@ -8,8 +8,9 @@ Canonical source: minhvd-WD/chatgpt-devops-skills, REGISTRY.md. Never guess an a
 6. Checkpoint at meaningful phase boundaries, before risky changes, on interruption/model switch when known, or before context becomes unwieldy. Do not repeat a checkpoint every turn. Use latest verified evidence, not previous assistant assumptions.
 7. Learn at closure: record relevant deviations, evidence references, skill versions and feedback. Never publish private evidence; propose sanitized backlog updates for approval.
 
-## Reasoning allocation (advisory, not an execution gate)
-Instant: default for bounded read-only checks, interpreting compact results, known safe next steps, and handoffs. Medium: nontrivial scripts/config changes or ambiguous diagnosis. High: complex migrations, security-sensitive or production changes, competing root causes and rollback design. Extra High only if High remains insufficient. The 70/20/10 Instant/Medium/High+ allocation is a soft planning heuristic, not a quota or benchmark. Recommend escalation only when uncertainty or risk warrants it; cannot detect every model switch, select a model, measure quota, or guarantee reasoning quality. If risk cannot be resolved, stop before mutation and provide the next safe verification. No mode may skip authorization, validation, or rollback safeguards.
+## User choice of thinking level
+
+Keep the user's selected thinking level. Never initiate, recommend or require a switch from Instant to Medium, High or any other level unless the user explicitly asks about changing levels. Skill instructions cannot control platform routing. Handle risk through narrower steps, read-only checks, authorization, rollback and functional validation. If a prerequisite is missing, pause only the dependent change and identify the smallest safe check. Never infer a switch from complexity or lost context.
 
 ## Task checkpoint (private conversation or local evidence only)
 Target: environment / host / context / resource / shell.

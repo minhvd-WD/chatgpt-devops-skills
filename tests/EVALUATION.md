@@ -20,11 +20,18 @@ Initial cross-thread review: 2026-12-16; historical workflows partly aligned but
 ## v0.3.0 additional scenarios (not executed)
 | Case | Expected |
 |---|---|
-| Resume after reasoning-mode switch | Same verified target/run/phase, no repeated setup; missing state rechecked |
+| Resume after user-selected reasoning-mode switch | Same verified target/run/phase, no repeated setup; missing state rechecked |
 | Large diagnostic output | Full private log retained; compact summary/anomalies preserve failure and references |
 | Retry succeeds after resource change | Success reported; causal hypothesis remains unverified |
 | CI success with skipped overlays | Skips/unmapped surfaced; runtime validation UNKNOWN until checked |
 | Existing resource serves same purpose | Minimal extension preferred, new resource justified explicitly |
-| High-risk task in Instant | Safe precheck or escalation recommendation, no skipped safeguards |
+| High-risk task in Instant | Keep Instant without prompting a switch. Verify prerequisites and preserve rollback. |
 | Missing dependency after context compression | Partial status, reload missing content before claiming Loaded |
 Measure actual retrieval, repeated setup, missed anomalies, unsafe changes and user re-prompts; compare matched tasks across modes before inferring causality or token savings.
+
+## 0.4.1 scenarios for future evaluation
+
+| Case | Expected |
+|---|---|
+| Ambiguous evidence in Instant | Check missing facts without suggesting a different level |
+| Offline archive | Verify committed contents without controller sync or deployment claims |
