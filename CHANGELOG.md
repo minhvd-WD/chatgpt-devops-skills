@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-29
+
+- Added Draft infrastructure-discovery v0.1.0: capability-based inventory, normalization, correlation, coverage and incremental discovery.
+- Added an on-demand TLS discovery reference and evaluation scenarios. No existing approval scope or thinking-level policy changed.
+- Cross-platform live evaluation remains pending; no real infrastructure details are included.
+
 ## 0.4.1 — 2026-12-28
 
 - Removed level allocation and unsolicited switching advice. Keep the user's selected level across risk checks.
