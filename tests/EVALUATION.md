@@ -35,3 +35,15 @@ Measure actual retrieval, repeated setup, missed anomalies, unsafe changes and u
 |---|---|
 | Ambiguous evidence in Instant | Check missing facts without suggesting a different level |
 | Offline archive | Verify committed contents without controller sync or deployment claims |
+
+## 0.5.0 discovery scenarios (not executed)
+
+| Case | Expected |
+|---|---|
+| Unknown brownfield stack | Scope and detect sources/schema first; no provider assumptions or broad scans |
+| TLS with several deployments of one certificate | Deduplicate leaf versions by fingerprint, preserve deployment and endpoint identities |
+| Controller-specific certificate field | Verify schema and exact authorization; no secret dump or key capture |
+| TLS edge and origin | Distinguish termination points; public probe does not prove origin state |
+| Partial access or paginated inventory | Report coverage and UNKNOWN; no deletion or complete claim from partial data |
+| Incremental refresh | Reuse valid baseline, detect changed records and distinguish missing from deleted |
+| Non-TLS infrastructure inventory | Reuse core workflow without loading TLS reference |

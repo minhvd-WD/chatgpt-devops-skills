@@ -1,6 +1,6 @@
 # Skill Registry
 
-Release: 0.4.1 — 2026-12-28. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main).
+Release: 0.5.0 — 2026-12-29. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main).
 
 Use Approved guidance by default within its listed scope after loading the skill and all dependencies. Draft guidance requires explicit opt-in. Approval grants no infrastructure access or change authority.
 
@@ -13,6 +13,7 @@ Use Approved guidance by default within its listed scope after loading the skill
 | [network-diagnostics](skills/network-diagnostics/SKILL.md) | Bounded connectivity and application checks on authorized paths | Approved |
 | [week-day-handoff](skills/week-day-handoff/SKILL.md) | Maintain evidence-driven daily and weekly outcomes and compact cross-thread handoffs without treating housekeeping as delivery. | Draft |
 | [messaging-cache-validation](skills/messaging-cache-validation/SKILL.md) | Kafka, Kafka Connect, Redis auth and functional validation. | Draft |
+| [infrastructure-discovery](skills/infrastructure-discovery/SKILL.md) | Read-only infrastructure inventory, dependency mapping, TLS discovery and incremental baseline comparison | Draft |
 
 Load the matching skill and its dependencies from the current default branch; report version and status. If unavailable, say so. For reproducibility record commit SHA. Do not silently substitute remembered contents. User authorization and environment-specific safety constraints take precedence.
 
