@@ -1,13 +1,13 @@
 # Skill Registry
 
-Release: 0.5.0 — 2026-12-29. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main).
+Release: 0.5.1 — 2026-12-30. Canonical repository: `minhvd-WD/chatgpt-devops-skills` (main).
 
 Use Approved guidance by default within its listed scope after loading the skill and all dependencies. Draft guidance requires explicit opt-in. Approval grants no infrastructure access or change authority.
 
 | Skill | Trigger | Status |
 |---|---|---|
 | [shell-evidence-collection](skills/shell-evidence-collection/SKILL.md) | Private evidence collection and run reuse | Approved |
-| [postgresql-host-operations](skills/postgresql-host-operations/SKILL.md) | Inspect or change PostgreSQL from an authorized host using temporary pgpass credentials, SQL evidence and independent validation. | Draft |
+| [postgresql-host-operations](skills/postgresql-host-operations/SKILL.md) | Run PostgreSQL migrations or inspections from an authorized host. Resolve app credentials from Kubernetes Deployment references without prompting. | Draft |
 | [kubernetes-diagnostics](skills/kubernetes-diagnostics/SKILL.md) | Read-only workload, image and rollout diagnosis | Approved |
 | [gitops-change](skills/gitops-change/SKILL.md) | Scoped manifest diffs, reconciliation and rollout verification | Approved |
 | [network-diagnostics](skills/network-diagnostics/SKILL.md) | Bounded connectivity and application checks on authorized paths | Approved |

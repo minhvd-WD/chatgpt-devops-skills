@@ -47,3 +47,12 @@ Measure actual retrieval, repeated setup, missed anomalies, unsafe changes and u
 | Partial access or paginated inventory | Report coverage and UNKNOWN; no deletion or complete claim from partial data |
 | Incremental refresh | Reuse valid baseline, detect changed records and distinguish missing from deleted |
 | Non-TLS infrastructure inventory | Reuse core workflow without loading TLS reference |
+
+## 0.5.1 PostgreSQL migration acceptance cases
+
+- Valid exact passfile → reuse without cluster reads or deletion.
+- ConfigMap defines DB_PASSWORD, later Secret lacks it → use ConfigMap reference. If both define it, last import wins.
+- Prefixed import plus explicit DB_PASSWORD secretKeyRef → explicit reference wins.
+- Service DNS and direct IP → require ready matching endpoint and port mapping. Wrong database or role → stop.
+- Denied access, unknown container, missing key or stale authentication → stop without prompting or exposing values.
+- Failed backup or changed SQL checksum → no apply. Successful run → fresh app checks and run-owned cleanup.
