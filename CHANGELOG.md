@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-31
+
+- Add local-git-workflow 0.1.0 (Draft) and preserve both model and thinking level across tasks. Supersede historical reasoning allocation advice.
+
 ## 0.5.1 — 2026-12-30
 
 - PostgreSQL draft 0.3.0 uses Deployment references before manual intervention, verifies Service routing and keeps authentication noninteractive across migration phases.

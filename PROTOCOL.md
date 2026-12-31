@@ -1,4 +1,4 @@
-# Skill application protocol v0.4.1
+# Skill application protocol v0.6.0
 Canonical source: minhvd-WD/chatgpt-devops-skills, REGISTRY.md. Never guess an alias.
 1. Discover the smallest applicable skill set for operational work; skip simple conceptual questions.
 2. Load the registry and selected skills plus dependencies at one current commit. Loaded = all required content actually available; Partial = some missing; Unavailable = none retrieved. Record commit and individual versions once per task. Reuse pinned content for continuation only if still accessible; reload missing content at that revision, or explicitly rebind on revision change. Do not claim loading from memory.
@@ -8,9 +8,9 @@ Canonical source: minhvd-WD/chatgpt-devops-skills, REGISTRY.md. Never guess an a
 6. Checkpoint at meaningful phase boundaries, before risky changes, on interruption/model switch when known, or before context becomes unwieldy. Do not repeat a checkpoint every turn. Use latest verified evidence, not previous assistant assumptions.
 7. Learn at closure: record relevant deviations, evidence references, skill versions and feedback. Never publish private evidence; propose sanitized backlog updates for approval.
 
-## User choice of thinking level
+## User choice of model and thinking level
 
-Keep the user's selected thinking level. Never initiate, recommend or require a switch from Instant to Medium, High or any other level unless the user explicitly asks about changing levels. Skill instructions cannot control platform routing. Handle risk through narrower steps, read-only checks, authorization, rollback and functional validation. If a prerequisite is missing, pause only the dependent change and identify the smallest safe check. Never infer a switch from complexity or lost context.
+Preserve the user's selected model and thinking level. Never initiate, suggest, require or delegate a switch on your own, including escalation from Instant or automatic reset after a task. Only an explicit request to change a specific setting authorizes that change. Questions, complexity, errors and checkpoints grant no permission. Do not claim control over platform routing or infer hidden changes. Handle risk through narrower steps, read-only checks, authorization, rollback and functional validation. If a prerequisite is missing, pause only the dependent change and identify the smallest safe check. Never infer a switch from complexity or lost context.
 
 ## Task checkpoint (private conversation or local evidence only)
 Target: environment / host / context / resource / shell.

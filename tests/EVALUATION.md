@@ -56,3 +56,9 @@ Measure actual retrieval, repeated setup, missed anomalies, unsafe changes and u
 - Service DNS and direct IP → require ready matching endpoint and port mapping. Wrong database or role → stop.
 - Denied access, unknown container, missing key or stale authentication → stop without prompting or exposing values.
 - Failed backup or changed SQL checksum → no apply. Successful run → fresh app checks and run-owned cleanup.
+
+## 0.6.0 acceptance cases
+- Mac unavailable, command-only request → local probe only, no remote edits or claims of local execution.
+- Dirty checkout and multiple bases → preserve edits and isolate worktrees. Wrong root or remote drift → stop.
+- Push verified, CI pending → report separate states.
+- Asked whether High helps, complex failure, or resumed task → preserve model and level without unsolicited switching or reset.
